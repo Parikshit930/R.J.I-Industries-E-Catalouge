@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-void: #FAFAFB;
+    --color-surface: #FFFFFF;
+    --color-surface-subtle: #F4F5F7;
+    --color-surface-elevated: #FFFFFF;
+    --color-surface-container: #EAECEF;
+    --color-surface-highest: #DFE2E6;
+    --color-border-subtle: #E2E4E8;
+    --color-border-active: #CBD0D8;
+    --color-border-bright: #94A3B8;
+    --color-text-primary: #0F172A;
+    --color-text-secondary: #334155;
+    --color-text-muted: #64748B;
+    --color-text-dim: #94A3B8;
+    --color-brand-red: #D32F2F;
+    --color-brand-red-bright: #DC2626;
+    --grid-line-color: rgba(203, 213, 225, 0.55);
+    --grid-subtle-color: rgba(203, 213, 225, 0.35);
+  }
+
+  .dark {
+    --color-void: #0A0A0B;
+    --color-surface: #121214;
+    --color-surface-subtle: #0E0E10;
+    --color-surface-elevated: #18181B;
+    --color-surface-container: #201F23;
+    --color-surface-highest: #2A2A2E;
+    --color-border-subtle: #27272A;
+    --color-border-active: #3F3F46;
+    --color-border-bright: #52525B;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #E4E4E7;
+    --color-text-muted: #A1A1AA;
+    --color-text-dim: #71717A;
+    --color-brand-red: #D32F2F;
+    --color-brand-red-bright: #EF4444;
+    --grid-line-color: rgba(39, 39, 42, 0.4);
+    --grid-subtle-color: rgba(39, 39, 42, 0.2);
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Luxury Industrial Drafting Grid Background */
+.grid-draft-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+}
+
+.grid-draft-subtle {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, var(--grid-subtle-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-subtle-color) 1px, transparent 1px);
+}
+
+/* Precision CAD Crosshair Corners */
+.crosshair-corner {
+  position: relative;
+}
+
+.crosshair-corner::before {
+  content: "+";
+  position: absolute;
+  top: -8px;
+  left: -6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-brand-red);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.crosshair-corner::after {
+  content: "+";
+  position: absolute;
+  bottom: -8px;
+  right: -6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-brand-red);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* CNC Chamfered Edge Cut */
+.chamfer-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+
+.chamfer-cut-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}
+
+/* Custom Precision Industrial Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-subtle);
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-red);
+}
+
+/* Animations for Luxury Industrial Loading & Scanning */
+@keyframes laserScan {
+  0% {
+    top: 0%;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.2;
+  }
+}
+
+.animate-laser-scan {
+  animation: laserScan 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scanlineGlitch {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-scanline {
+  animation: scanlineGlitch 1.5s ease-in-out infinite;
+}
