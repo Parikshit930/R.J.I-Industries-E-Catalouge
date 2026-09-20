@@ -131,14 +131,14 @@ export default function ContactSection() {
             {/* Active Embedded Google Map */}
             <div className="relative w-full h-80 sm:h-96 bg-surface-subtle border border-border-subtle overflow-hidden">
               <iframe
-                title="R.J.I ENGG. WORKS Location Map"
+                title="R.J.I ENGG. WORKS Google Maps Location"
                 src={companyInfo.googleMapsEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen=""
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
                 className="w-full h-full filter contrast-105"
               />
             </div>
@@ -148,7 +148,7 @@ export default function ContactSection() {
                 {companyInfo.address}
               </span>
               <a
-                href="https://maps.google.com/?q=Mayapuri+Industrial+Area+Phase+II+New+Delhi"
+                href={companyInfo.googleMapsDirectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-brand-red hover:underline flex items-center gap-1 font-semibold"
