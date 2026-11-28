@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Factory, Cpu, Layers, Wrench, Shield, CheckCircle2, ChevronRight, Zap } from 'lucide-react';
+import { Factory, Cpu, Layers, Wrench, Shield, CheckCircle2, Monitor, ChevronRight } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import ImagePlaceholder from '../components/ImagePlaceholder';
 import { companyInfo } from '../data/companyData';
 
 export default function FacilitySection() {
+  const [activeMainTab, setActiveMainTab] = useState("MACHINES"); // "MACHINES" or "SOFTWARE"
+  const [activeMachineCategory, setActiveMachineCategory] = useState("ALL");
   const [selectedMachine, setSelectedMachine] = useState(companyInfo.machinesList[0]);
-  const [activeTab, setActiveTab] = useState("ALL");
 
   const categories = [
     { id: "ALL", label: "All Machinery" },
@@ -16,204 +17,204 @@ export default function FacilitySection() {
     { id: "MOULDING", label: "Injection Moulding" }
   ];
 
-  const filteredMachines = activeTab === "ALL"
+  const filteredMachines = activeMachineCategory === "ALL"
     ? companyInfo.machinesList
-    : companyInfo.machinesList.filter(m => m.category === activeTab);
+    : companyInfo.machinesList.filter(m => m.category === activeMachineCategory);
 
   return (
-    <section id="facility" className="py-20 border-b border-border-subtle bg-surface-subtle transition-colors duration-200">
+    <section id="facility" className="py-12 sm:py-16 border-b border-border-subtle bg-surface-subtle transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeader
           badge="MANUFACTURING INFRASTRUCTURE // MAYAPURI INDUSTRIAL AREA"
-          title="Machine Facilities & Technical Specifications"
-          subtitle="Precision CNC vertical machining centers, ZNC spark erosion, wirecut, conventional tool room machines, and injection moulding presses operated by skilled technicians."
+          title="Plant Machinery & CAD/CAM Facility"
+          subtitle="400 Gaj precision toolroom equipped with HAAS VMCs, ZNC EDM, wirecut, 110T injection moulding press, and advanced Siemens NX & Cimatron workstations."
         />
 
-        {/* Visual High-Impact Statistics Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle bg-surface border border-border-active mb-12 shadow-xl">
-          {companyInfo.stats.map((stat, idx) => (
-            <div key={idx} className="p-6 sm:p-8 flex flex-col justify-between group hover:bg-surface-elevated transition-colors">
-              <div className="flex justify-between items-start mb-4">
-                <span className="font-mono text-[10px] text-brand-red uppercase tracking-wider">
-                  {stat.metricRef}
-                </span>
-                <span className="w-1.5 h-1.5 bg-brand-red opacity-60"></span>
-              </div>
-              <div>
-                <div className="font-display text-4xl sm:text-5xl font-bold uppercase text-text-primary tracking-tight mb-1">
-                  {stat.value} {stat.unit && <span className="text-xl sm:text-2xl text-brand-red">{stat.unit}</span>}
-                </div>
-                <div className="font-mono text-xs text-brand-red uppercase font-semibold mb-1">
-                  {stat.label}
-                </div>
-                <p className="font-sans text-xs text-text-muted">
-                  {stat.subtext}
-                </p>
-              </div>
-              <div className="w-full h-0.5 bg-border-subtle mt-6 group-hover:bg-brand-red transition-colors" />
-            </div>
-          ))}
-        </div>
-
-        {/* Machine Category Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2 mb-8 pb-3 border-b border-border-subtle">
-          <span className="font-mono text-xs text-text-dim uppercase mr-2 hidden sm:inline">
-            FILTER MACHINERY:
-          </span>
-          {categories.map((cat) => (
+        {/* Primary View Toggle: Shopfloor Machines vs CAD/CAM Software */}
+        <div className="flex items-center justify-between border-b border-border-subtle pb-3 mb-6">
+          <div className="flex items-center gap-2">
             <button
-              key={cat.id}
-              onClick={() => setActiveTab(cat.id)}
-              className={`px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors border ${
-                activeTab === cat.id
-                  ? 'bg-brand-red border-brand-red text-white font-semibold'
-                  : 'bg-surface border-border-subtle text-text-muted hover:text-text-primary'
+              onClick={() => setActiveMainTab("MACHINES")}
+              className={`px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all border ${
+                activeMainTab === "MACHINES"
+                  ? "bg-brand-red border-brand-red text-white font-bold shadow-sm"
+                  : "bg-surface border-border-subtle text-text-muted hover:text-text-primary"
               }`}
             >
-              {cat.label}
+              Shopfloor Machinery ({companyInfo.machinesList.length})
             </button>
-          ))}
-        </div>
-
-        {/* Main Machine Facilities Showcase Grid with Real Photos & Verified Specs */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {filteredMachines.map((machine) => (
-            <div
-              key={machine.id}
-              onClick={() => setSelectedMachine(machine)}
-              className={`bg-surface border p-4 flex flex-col justify-between group transition-all duration-200 cursor-pointer ${
-                selectedMachine.id === machine.id ? 'border-brand-red shadow-lg' : 'border-border-subtle hover:border-brand-red/60'
+            <button
+              onClick={() => setActiveMainTab("SOFTWARE")}
+              className={`px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all border ${
+                activeMainTab === "SOFTWARE"
+                  ? "bg-brand-red border-brand-red text-white font-bold shadow-sm"
+                  : "bg-surface border-border-subtle text-text-muted hover:text-text-primary"
               }`}
             >
-              <div>
-                {/* Machine Real Photo from Canva */}
-                <div className="relative mb-3">
-                  <ImagePlaceholder
-                    label={machine.name}
-                    category={machine.badge}
-                    aspectRatio="aspect-[4/3]"
-                    heightClass="h-44"
-                    imageSrc={machine.image}
-                    alt={machine.name}
-                  />
-                </div>
+              CAD / CAM Workstations ({companyInfo.softwareStack.length})
+            </button>
+          </div>
 
-                <div className="flex justify-between items-center font-mono text-[10px] text-text-dim mb-1.5">
-                  <span className="text-brand-red font-semibold">{machine.badge}</span>
-                  <span className="uppercase">{machine.category}</span>
-                </div>
-
-                <h4 className="font-display text-base font-bold uppercase text-text-primary mb-2 group-hover:text-brand-red transition-colors leading-snug">
-                  {machine.name}
-                </h4>
-
-                <p className="font-sans text-xs text-text-muted leading-relaxed line-clamp-2 mb-4">
-                  {machine.desc}
-                </p>
-
-                {/* Key Spec Snippets */}
-                <div className="bg-surface-subtle p-2.5 border border-border-subtle space-y-1 font-mono text-[11px]">
-                  {Object.entries(machine.specs).slice(0, 3).map(([key, val]) => (
-                    <div key={key} className="flex justify-between items-center text-text-secondary">
-                      <span className="text-text-dim uppercase text-[10px]">{key}:</span>
-                      <span className="text-text-primary font-medium">{val}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-border-subtle flex justify-between items-center font-mono text-[11px] text-text-dim group-hover:text-brand-red transition-colors">
-                <span>INSPECT SPECS</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </div>
-            </div>
-          ))}
+          <span className="font-mono text-[10px] text-text-dim hidden sm:inline">
+            400 GAJ FACILITY &bull; 20 SKILLED OPERATORS &bull; MAYAPURI PHASE-2
+          </span>
         </div>
 
-        {/* Selected Machine Full Specification Inspector Box */}
-        {selectedMachine && (
-          <div className="bg-surface border border-border-active p-6 sm:p-8 crosshair-corner shadow-2xl mb-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* VIEW 1: SHOPFLOOR MACHINERY */}
+        {activeMainTab === "MACHINES" && (
+          <div>
+            {/* Filter Pills */}
+            <div className="flex flex-wrap items-center gap-2 mb-6">
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => {
+                    setActiveMachineCategory(cat.id);
+                    const matched = cat.id === "ALL" ? companyInfo.machinesList[0] : companyInfo.machinesList.find(m => m.category === cat.id);
+                    if (matched) setSelectedMachine(matched);
+                  }}
+                  className={`px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors border ${
+                    activeMachineCategory === cat.id
+                      ? "bg-surface-elevated border-brand-red text-text-primary font-semibold"
+                      : "bg-surface border-border-subtle text-text-dim hover:text-text-secondary"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Split Screen: Machine Selector on Left + Detailed Inspector on Right */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               
-              {/* Machine Image Viewport */}
-              <div className="lg:col-span-5">
-                <div className="font-mono text-xs text-brand-red uppercase tracking-wider mb-2">
-                  // MACHINE VIEWPORT: {selectedMachine.badge}
-                </div>
-                <ImagePlaceholder
-                  label={selectedMachine.name}
-                  category={selectedMachine.badge}
-                  aspectRatio="aspect-[4/3]"
-                  heightClass="h-64 sm:h-80"
-                  imageSrc={selectedMachine.image}
-                  alt={selectedMachine.name}
-                />
+              {/* Machine Cards List */}
+              <div className="lg:col-span-5 space-y-2 max-h-[500px] overflow-y-auto pr-1">
+                {filteredMachines.map((machine) => {
+                  const isSelected = selectedMachine.id === machine.id;
+                  return (
+                    <div
+                      key={machine.id}
+                      onClick={() => setSelectedMachine(machine)}
+                      className={`p-3 border transition-all cursor-pointer flex items-center justify-between ${
+                        isSelected
+                          ? "bg-surface-elevated border-brand-red shadow-sm"
+                          : "bg-surface border-border-subtle hover:border-border-active"
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[10px] text-brand-red font-bold">{machine.id}</span>
+                          <span className="font-display text-sm font-bold uppercase text-text-primary">
+                            {machine.name}
+                          </span>
+                        </div>
+                        <span className="font-mono text-[10px] text-text-dim block mt-0.5">
+                          {machine.type} &bull; {machine.make}
+                        </span>
+                      </div>
+                      <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? "text-brand-red translate-x-1" : "text-text-dim"}`} />
+                    </div>
+                  );
+                })}
               </div>
 
-              {/* Machine Technical Readouts */}
-              <div className="lg:col-span-7 space-y-4">
-                <div>
-                  <div className="flex items-center gap-2 font-mono text-xs text-brand-red uppercase mb-1">
-                    <span>{selectedMachine.category} SPECIFICATION</span>
-                    <span className="text-border-active">|</span>
-                    <span className="text-text-dim">ACTIVE IN MAYAPURI PLANT</span>
+              {/* Active Machine Inspection Details */}
+              <div className="lg:col-span-7 bg-surface border border-border-active p-5 crosshair-corner shadow-xl">
+                <div className="flex justify-between items-center border-b border-border-subtle pb-3 mb-4 font-mono text-xs">
+                  <div className="flex items-center gap-2">
+                    <Wrench className="w-4 h-4 text-brand-red" />
+                    <span className="text-text-primary font-bold">{selectedMachine.name}</span>
                   </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-text-primary tracking-tight">
-                    {selectedMachine.name}
-                  </h3>
-                  <p className="font-sans text-sm text-text-muted mt-2 leading-relaxed">
-                    {selectedMachine.desc}
-                  </p>
+                  <span className="text-brand-red font-semibold">{selectedMachine.id}</span>
                 </div>
 
-                {/* Full Spec Table */}
-                <div className="pt-2">
-                  <div className="font-mono text-xs text-text-dim uppercase tracking-wider mb-2">
-                    EXACT SPECIFICATIONS & PARAMETERS (FROM CATALOGUE)
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                  <div className="sm:col-span-6">
+                    <ImagePlaceholder
+                      label={selectedMachine.name}
+                      category={selectedMachine.type}
+                      aspectRatio="aspect-[4/3]"
+                      heightClass="h-56"
+                      imageSrc={selectedMachine.image}
+                      alt={selectedMachine.name}
+                    />
                   </div>
-                  <div className="bg-surface-subtle border border-border-subtle divide-y divide-border-subtle font-mono text-xs">
-                    {Object.entries(selectedMachine.specs).map(([key, val]) => (
-                      <div key={key} className="p-2.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
-                        <span className="text-text-dim uppercase text-[11px]">{key}</span>
-                        <span className="text-text-primary font-semibold text-right">{val}</span>
+
+                  <div className="sm:col-span-6 space-y-3">
+                    <p className="font-sans text-xs text-text-secondary leading-relaxed">
+                      {selectedMachine.description}
+                    </p>
+
+                    <div className="p-3 bg-surface-subtle border border-border-subtle space-y-2 font-mono text-xs">
+                      <div className="flex justify-between">
+                        <span className="text-text-dim">CAPACITY/SPEC:</span>
+                        <strong className="text-text-primary">{selectedMachine.capacity}</strong>
                       </div>
-                    ))}
+                      <div className="flex justify-between">
+                        <span className="text-text-dim">MANUFACTURER:</span>
+                        <span className="text-text-secondary">{selectedMachine.make}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-text-dim">APPLICATION:</span>
+                        <span className="text-brand-red">{selectedMachine.application}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
+
               </div>
 
             </div>
           </div>
         )}
 
-        {/* Future Machinery & Expansion Plan (from Slide 17 of Canva) */}
-        <div className="p-6 bg-surface border border-border-subtle">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border-subtle pb-3 mb-6">
-            <div className="flex items-center gap-2 font-mono text-xs text-brand-red uppercase tracking-widest font-semibold">
-              <Zap className="w-4 h-4 text-brand-red" />
-              <span>NEXT STEPS & FUTURE EXPANSION MACHINERY</span>
-            </div>
-            <span className="font-mono text-[10px] text-text-dim">
-              CAPACITY UPGRADES
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 font-mono text-xs">
-            {companyInfo.futurePlanMachines.map((fm, idx) => (
-              <div key={idx} className="p-4 bg-surface-subtle border border-border-subtle flex flex-col justify-between">
+        {/* VIEW 2: CAD / CAM SOFTWARE WORKSTATIONS */}
+        {activeMainTab === "SOFTWARE" && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {companyInfo.softwareStack.map((tool, idx) => (
+              <div
+                key={idx}
+                className="bg-surface border border-border-subtle p-4 flex flex-col justify-between group hover:border-brand-red transition-all shadow-sm"
+              >
                 <div>
-                  <span className="text-brand-red text-[10px] block font-bold mb-1">0{idx + 1} // PLANNED</span>
-                  <span className="text-text-primary font-bold block mb-1 uppercase font-display text-sm">{fm.name}</span>
-                  <span className="text-text-dim text-[10px] block mb-2">{fm.category}</span>
-                  <p className="font-sans text-[11px] text-text-muted leading-relaxed">
-                    {fm.note}
+                  <div className="flex justify-between items-center font-mono text-[10px] text-text-dim border-b border-border-subtle pb-2 mb-3">
+                    <span className="text-brand-red font-semibold">SUITE 0{idx + 1}</span>
+                    <span className="text-text-dim">DIGITAL CAD/CAM</span>
+                  </div>
+
+                  <div className="flex items-center gap-2 mb-1">
+                    <Monitor className="w-4 h-4 text-brand-red" />
+                    <h3 className="font-display text-base font-bold uppercase text-text-primary">
+                      {tool.name}
+                    </h3>
+                  </div>
+
+                  <span className="font-mono text-[11px] text-text-dim uppercase tracking-wider block mb-2">
+                    {tool.role}
+                  </span>
+
+                  <p className="font-sans text-xs text-text-muted leading-relaxed mb-4">
+                    {tool.description}
                   </p>
+
+                  <div className="space-y-1.5 pt-3 border-t border-border-subtle font-mono text-[11px] text-text-secondary">
+                    {tool.features.map((feat, fIdx) => (
+                      <div key={fIdx} className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3 h-3 text-brand-red flex-shrink-0" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-2 border-t border-border-subtle font-mono text-[9px] text-text-dim uppercase">
+                  STATUS: ACTIVE DIGITAL WORKSTATION
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        )}
 
       </div>
     </section>

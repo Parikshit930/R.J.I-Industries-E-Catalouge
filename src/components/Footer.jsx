@@ -8,15 +8,11 @@ export default function Footer() {
   };
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Capabilities', href: '#capabilities' },
-    { name: 'Engineering Process', href: '#process' },
-    { name: 'Machines & Facility', href: '#facility' },
-    { name: 'Technology & CAD', href: '#technology' },
-    { name: 'E-Catalogue', href: '#catalogue' },
-    { name: 'Company Gallery', href: '#gallery' },
-    { name: 'Request a Quote', href: '#quote' },
-    { name: 'Contact Us', href: '#contact' },
+    { name: 'About & Credentials', href: '#about' },
+    { name: 'Capabilities & Workflow', href: '#capabilities' },
+    { name: 'Machinery & CAD', href: '#facility' },
+    { name: 'Digital E-Catalogue', href: '#catalogue' },
+    { name: 'Contact & Quote', href: '#contact' },
   ];
 
   return (

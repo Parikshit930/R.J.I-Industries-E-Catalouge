@@ -15,7 +15,7 @@ export default function CatalogueSection({ onSelectItem, onOpenQuote }) {
     setActiveCategory(catId);
     setTimeout(() => {
       setIsScanning(false);
-    }, 350);
+    }, 200);
   };
 
   const filteredItems = activeCategory === "ALL"
@@ -29,7 +29,7 @@ export default function CatalogueSection({ onSelectItem, onOpenQuote }) {
   };
 
   return (
-    <section id="catalogue" className="py-20 border-b border-border-subtle bg-void transition-colors duration-200 relative overflow-hidden">
+    <section id="catalogue" className="py-12 sm:py-16 border-b border-border-subtle bg-void transition-colors duration-200 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeader

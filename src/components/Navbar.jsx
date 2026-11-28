@@ -22,12 +22,9 @@ export default function Navbar({ onOpenQuote, onCalibrate }) {
   const navLinks = [
     { name: 'About', href: '#about' },
     { name: 'Capabilities', href: '#capabilities' },
-    { name: 'Process', href: '#process' },
-    { name: 'Machines', href: '#facility' },
-    { name: 'Tech & CAD', href: '#technology' },
-    { name: 'Catalogue', href: '#catalogue' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Machinery & CAD', href: '#facility' },
+    { name: 'E-Catalogue', href: '#catalogue' },
+    { name: 'Contact & Quote', href: '#contact' },
   ];
 
   const handleNavClick = (e, href) => {

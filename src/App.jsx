@@ -3,15 +3,8 @@ import Navbar from './components/Navbar';
 import HeroSection from './sections/HeroSection';
 import AboutSection from './sections/AboutSection';
 import CapabilitiesSection from './sections/CapabilitiesSection';
-import ProcessSection from './sections/ProcessSection';
 import FacilitySection from './sections/FacilitySection';
-import TechnologySection from './sections/TechnologySection';
-import IndustriesSection from './sections/IndustriesSection';
-import ClientsSection from './sections/ClientsSection';
-import QualitySection from './sections/QualitySection';
 import CatalogueSection from './sections/CatalogueSection';
-import GallerySection from './sections/GallerySection';
-import QuoteSection from './sections/QuoteSection';
 import ContactSection from './sections/ContactSection';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -20,15 +13,16 @@ import LightboxModal from './components/LightboxModal';
 import CatalogueEntryLoader from './components/CatalogueEntryLoader';
 
 export default function App() {
-  const [showEntryLoader, setShowEntryLoader] = useState(true);
+  // Disabled by default for immediate, fast loading; accessible on-demand via top telemetry
+  const [showEntryLoader, setShowEntryLoader] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [lightboxData, setLightboxData] = useState({ item: null, items: [] });
 
   const handleOpenQuote = () => {
-    const quoteEl = document.getElementById('quote');
-    if (quoteEl) {
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
       const navOffset = 70;
-      const elementPosition = quoteEl.getBoundingClientRect().top;
+      const elementPosition = contactEl.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - navOffset;
       window.scrollTo({
         top: offsetPosition,
@@ -46,9 +40,9 @@ export default function App() {
   };
 
   return (
-    <div className="bg-void text-text-primary min-h-screen selection:bg-brand-red selection:text-white flex flex-col font-sans">
+    <div className="bg-void text-text-primary min-h-screen selection:bg-brand-red selection:text-white flex flex-col font-sans transition-colors duration-200">
       
-      {/* Premium Industrial Catalogue Entry Loading Animation */}
+      {/* On-Demand Diagnostic Catalogue Calibration Animation */}
       {showEntryLoader && (
         <CatalogueEntryLoader onComplete={() => setShowEntryLoader(false)} />
       )}
@@ -59,55 +53,37 @@ export default function App() {
         onCalibrate={() => setShowEntryLoader(true)} 
       />
 
-      {/* Main Content Sections */}
+      {/* Main Streamlined Content Sections (No Duplicate Data, Fast Skimmability) */}
       <main className="flex-grow">
         {/* 1. Hero / Landing Section */}
         <HeroSection onOpenQuote={handleOpenQuote} />
 
-        {/* 2. About Section */}
+        {/* 2. About, Credentials, MSME Udyam & Trusted Partners */}
         <AboutSection />
 
-        {/* 3. Capabilities Section */}
-        <CapabilitiesSection onSelectCapability={(cap) => setSelectedProduct(cap)} />
+        {/* 3. Capabilities & 6-Phase Engineering Pipeline (Concept to Production) */}
+        <CapabilitiesSection 
+          onSelectCapability={(cap) => setSelectedProduct(cap)} 
+          onOpenQuote={handleOpenQuote} 
+        />
 
-        {/* 4. Engineering Process (Concept to Production) */}
-        <ProcessSection onOpenQuote={handleOpenQuote} />
-
-        {/* 5. Manufacturing Facility */}
+        {/* 4. Plant Machinery & CAD/CAM Facility */}
         <FacilitySection />
 
-        {/* 7. Technology & Engineering */}
-        <TechnologySection />
-
-        {/* 8. Industries & Applications */}
-        <IndustriesSection onOpenQuote={handleOpenQuote} />
-
-        {/* 9. Clients */}
-        <ClientsSection />
-
-        {/* 10. Quality & Credentials (MSME) */}
-        <QualitySection />
-
-        {/* 11. Digital E-Catalogue */}
+        {/* 5. Digital Product & Tooling E-Catalogue */}
         <CatalogueSection 
           onSelectItem={(item) => setSelectedProduct(item)}
           onOpenQuote={handleOpenQuote}
         />
 
-        {/* 12. Company Gallery */}
-        <GallerySection onOpenLightbox={handleOpenLightbox} />
-
-        {/* 13. Request a Quote / Enquiry Form */}
-        <QuoteSection />
-
-        {/* 14. Contact Section */}
+        {/* 6. Contact & Request a Quote (WhatsApp RFQ + Exact Google Maps Location) */}
         <ContactSection />
       </main>
 
-      {/* 15. Luxury Dark Industrial Footer */}
+      {/* 7. Clean Industrial Footer */}
       <Footer />
 
-      {/* Floating Action Elements */}
+      {/* Floating Action Button */}
       <FloatingWhatsApp />
 
       {/* Product / Service Details Modal */}
@@ -119,7 +95,7 @@ export default function App() {
         />
       )}
 
-      {/* Gallery Lightbox Modal */}
+      {/* Image Lightbox Modal */}
       {lightboxData.item && (
         <LightboxModal
           item={lightboxData.item}

@@ -9,7 +9,7 @@ export default function HeroSection({ onOpenQuote }) {
   )}`;
 
   return (
-    <section className="relative border-b border-border-subtle bg-void grid-draft-pattern overflow-hidden pt-8 pb-16 lg:py-20 transition-colors duration-200">
+    <section className="relative border-b border-border-subtle bg-void grid-draft-pattern overflow-hidden pt-6 pb-10 lg:py-14 transition-colors duration-200">
       {/* Decorative Red Laser Ambient Glow */}
       <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-96 h-96 bg-brand-red/10 blur-[120px] pointer-events-none" />
 
@@ -57,12 +57,12 @@ export default function HeroSection({ onOpenQuote }) {
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              {/* Secondary Capabilities CTA */}
+              {/* Secondary Catalogue CTA */}
               <a
-                href="#facility"
+                href="#catalogue"
                 className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-surface border border-border-active hover:border-brand-red text-text-secondary hover:text-text-primary font-mono text-xs uppercase tracking-wider transition-colors"
               >
-                <span>View Machine Facilities</span>
+                <span>Browse E-Catalogue</span>
                 <ChevronDown className="w-4 h-4 text-brand-red" />
               </a>
             </div>
