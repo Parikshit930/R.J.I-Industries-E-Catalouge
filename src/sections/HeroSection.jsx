@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, MessageSquare, ShieldCheck, ChevronDown, Layers, MapPin } from 'lucide-react';
+import { ArrowRight, MessageSquare, ShieldCheck, ChevronDown, Layers, MapPin, Download } from 'lucide-react';
 import { companyInfo } from '../data/companyData';
 import ImagePlaceholder from '../components/ImagePlaceholder';
 
@@ -47,11 +47,11 @@ export default function HeroSection({ onOpenQuote }) {
             </p>
 
             {/* CTA Cluster */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-8">
+            <div className="flex flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto mb-6">
               {/* Primary Quote CTA */}
               <button
                 onClick={onOpenQuote}
-                className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-brand-red hover:bg-brand-red-bright text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors chamfer-cut shadow-xl shadow-brand-red/25"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-brand-red hover:bg-brand-red-bright text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors chamfer-cut shadow-xl shadow-brand-red/25"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -60,10 +60,21 @@ export default function HeroSection({ onOpenQuote }) {
               {/* Secondary Catalogue CTA */}
               <a
                 href="#catalogue"
-                className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-surface border border-border-active hover:border-brand-red text-text-secondary hover:text-text-primary font-mono text-xs uppercase tracking-wider transition-colors"
+                className="inline-flex items-center justify-center gap-2.5 px-5 py-3 bg-surface border border-border-active hover:border-brand-red text-text-secondary hover:text-text-primary font-mono text-xs uppercase tracking-wider transition-colors"
               >
                 <span>Browse E-Catalogue</span>
                 <ChevronDown className="w-4 h-4 text-brand-red" />
+              </a>
+
+              {/* Download Corporate Profile PDF CTA */}
+              <a
+                href="/documents/RJI_ENGG_WORKS_Company_Profile.pdf"
+                download="RJI_ENGG_WORKS_Company_Profile.pdf"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-surface border border-border-active hover:border-[#22C55E] text-text-secondary hover:text-text-primary font-mono text-xs uppercase tracking-wider transition-colors group"
+                title="Download official corporate profile and machinery specifications PDF"
+              >
+                <Download className="w-3.5 h-3.5 text-[#22C55E] group-hover:scale-110 transition-transform" />
+                <span>Company Profile (PDF)</span>
               </a>
             </div>
 

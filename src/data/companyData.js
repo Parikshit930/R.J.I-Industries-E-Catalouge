@@ -21,6 +21,7 @@ export const companyInfo = {
   // Official Verified Address & GSTIN
   address: "C-3/2 Phase-2, Mayapuri Industrial Area, New Delhi – 110064, India",
   gstin: "07AIJPA1465A1ZW",
+  companyProfilePdf: "/documents/RJI_ENGG_WORKS_Company_Profile.pdf",
   googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3766.813122684317!2d77.11924907578407!3d28.62030937567132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d03463ae41a6b%3A0x9bb844716fb45a59!2sR%20J%20I%20Engg%20Works!5e1!3m2!1sen!2sin!4v1789913686773!5m2!1sen!2sin",
   googleMapsDirectUrl: "https://www.google.com/maps/place/R+J+I+Engg+Works/@28.6203094,77.1192491,17z/data=!3m1!4b1!4m6!3m5!1s0x390d03463ae41a6b:0x9bb844716fb45a59!8m2!3d28.6203094!4d77.121824!16s%2Fg%2F11wrtw4w8q",
   

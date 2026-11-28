@@ -143,16 +143,24 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* Download Official PDF Button */}
-            <div className="mt-3.5 pt-2.5 border-t border-border-subtle flex items-center justify-between">
-              <span className="font-mono text-[10px] text-text-dim">GOVT. OF INDIA CERTIFIED</span>
+            {/* Download Buttons */}
+            <div className="mt-3.5 pt-2.5 border-t border-border-subtle flex flex-wrap items-center justify-between gap-2">
+              <a
+                href={companyInfo.companyProfilePdf}
+                download="RJI_ENGG_WORKS_Company_Profile.pdf"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface border border-border-active hover:border-brand-red text-text-primary font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors shadow-sm"
+              >
+                <Download className="w-3 h-3 text-brand-red" />
+                <span>Company Profile</span>
+              </a>
+
               <a
                 href={companyInfo.udyam.certificatePdf}
                 download="RJI_Engg_Works_Udyam_Registration_Certificate.pdf"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-red hover:bg-brand-red-bright text-white font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors shadow-sm"
               >
                 <Download className="w-3 h-3" />
-                <span>Download PDF</span>
+                <span>MSME Certificate</span>
               </a>
             </div>
 
