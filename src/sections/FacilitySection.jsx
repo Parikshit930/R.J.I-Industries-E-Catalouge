@@ -12,6 +12,7 @@ export default function FacilitySection() {
   const categories = [
     { id: "ALL", label: "All Machinery" },
     { id: "VMC", label: "CNC / VMC Centers" },
+    { id: "TURNING", label: "CNC Turning Centres" },
     { id: "EDM", label: "EDM & Wirecut" },
     { id: "CONVENTIONAL", label: "Tool Room Conventional" },
     { id: "MOULDING", label: "Injection Moulding" }
@@ -143,22 +144,23 @@ export default function FacilitySection() {
 
                   <div className="sm:col-span-6 space-y-3">
                     <p className="font-sans text-xs text-text-secondary leading-relaxed">
-                      {selectedMachine.description}
+                      {selectedMachine.desc || selectedMachine.description}
                     </p>
 
-                    <div className="p-3 bg-surface-subtle border border-border-subtle space-y-2 font-mono text-xs">
-                      <div className="flex justify-between">
-                        <span className="text-text-dim">CAPACITY/SPEC:</span>
-                        <strong className="text-text-primary">{selectedMachine.capacity}</strong>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-text-dim">MANUFACTURER:</span>
-                        <span className="text-text-secondary">{selectedMachine.make}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-text-dim">APPLICATION:</span>
-                        <span className="text-brand-red">{selectedMachine.application}</span>
-                      </div>
+                    <div className="p-3 bg-surface-subtle border border-border-subtle space-y-1.5 font-mono text-xs">
+                      {selectedMachine.specs && typeof selectedMachine.specs === 'object' ? (
+                        Object.entries(selectedMachine.specs).slice(0, 5).map(([k, v], sIdx) => (
+                          <div key={sIdx} className="flex justify-between text-[11px] gap-2">
+                            <span className="text-text-dim uppercase flex-shrink-0">{k}:</span>
+                            <strong className="text-text-primary text-right truncate">{v}</strong>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="flex justify-between">
+                          <span className="text-text-dim">CAPACITY/SPEC:</span>
+                          <strong className="text-text-primary">{selectedMachine.capacity}</strong>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

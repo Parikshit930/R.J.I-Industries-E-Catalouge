@@ -224,5 +224,24 @@ export const catalogueItems = [
     },
     image: "/images/canva/canva_img_31_ede83beb-fe85-4272-9.png",
     featured: true
+  },
+  {
+    id: "cat-job-02",
+    sku: "RJI-JOB-02",
+    name: "Precision Turned Shafts, Guide Pillars & Mould Bushings",
+    category: "JOB_WORK",
+    categoryLabel: "CNC & Job Work",
+    shortDesc: "Computerized CNC turning of tight-tolerance guide pins, pilot shafts, concentric bushings, and custom fasteners machined on AMS J300LM.",
+    fullDesc: "Machined on the heavy-duty AMS J300LM CNC Turning Centre with concentric tolerances, precision metric & NPT threads, and smooth chamfered entries for die assemblies, mould pillars, and transmission shafts.",
+    applications: "Mould guide pillars, stepped shafts, threaded flanged bushings, and powertrain components.",
+    specs: {
+      "Machine": "AMS J300LM CNC Turning Centre",
+      "Max Turning Length": "500 mm",
+      "Max Diameter": "320 mm",
+      "Spindle Speed": "50 – 4,000 RPM",
+      "Threading": "Metric, BSP, NPT & Multi-start"
+    },
+    image: "/images/machines/turning-cnc.jpg",
+    featured: true
   }
 ];

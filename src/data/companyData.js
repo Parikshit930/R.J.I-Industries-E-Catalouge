@@ -90,10 +90,10 @@ export const companyInfo = {
       metricRef: "EXP // 2006-PRESENT"
     },
     {
-      value: "07",
+      value: "08",
       label: "Industrial Machines",
-      subtext: "HAAS VMC, ZNC EDM, Wirecut, Milling, Lathe, Press",
-      metricRef: "CAP // 07 CORE MACHINES"
+      subtext: "HAAS VMC, AMS Turning, ZNC EDM, Wirecut, Milling, Lathe, Press",
+      metricRef: "CAP // 08 CORE MACHINES"
     },
     {
       value: "20",
@@ -189,6 +189,24 @@ export const companyInfo = {
         "Spindle Speed": "80 - 7,500 RPM"
       },
       desc: "Tight-tolerance vertical machining centre optimized for precision electrode machining, delicate core inserts, and precision tool room fittings."
+    },
+    {
+      id: "ams-j300lm",
+      name: "AMS J300LM Heavy-Duty CNC Turning Centre",
+      category: "TURNING",
+      badge: "CNC TURNING",
+      image: "/images/machines/turning-cnc.jpg",
+      specs: {
+        "Model": "AMS J300LM",
+        "Manufacturer": "AMS (Ace Micromatic Group)",
+        "Max Turning Length": "500 mm",
+        "Max Turning Dia": "320 mm",
+        "Spindle Speed": "50 – 4,000 RPM",
+        "Tool Turret": "8-Station Hydraulic Turret",
+        "Controller": "Fanuc / Siemens CNC Control",
+        "Application": "High-accuracy cylindrical turning, extended shafts, threading & concentric boring"
+      },
+      desc: "Ace Micromatic Group high-precision CNC turning centre with 500 mm turning length, 320 mm turning diameter, and 4,000 RPM spindle for heavy alloy steels, guide pillars, shafts, and cylindrical mould inserts."
     },
     {
       id: "znc-edm",
