@@ -10,7 +10,6 @@ export const companyInfo = {
   founder: "ANIL KUMAR",
   leadership: [
     { name: "ANIL KUMAR", role: "Proprietor", phone: "+91 9818970039" },
-    { name: "PRASHANT", role: "Chief Executive Officer", phone: "+91 8512022050" },
     { name: "ANURAG", role: "Chief Executive Officer", phone: "+91 9821191970" }
   ],
   

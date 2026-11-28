@@ -15,7 +15,7 @@ export default function ContactSection() {
         <SectionHeader
           badge="LOCATION & CONTACT // MAYAPURI PHASE-2"
           title="Direct Contact & Plant Location"
-          subtitle="Direct executive access to Anil Kumar (Prop.), Prashant (CEO), and Anurag (CEO) for plant visits, tooling reviews, and contract manufacturing."
+          subtitle="Direct executive access to Anil Kumar (Prop.) and Anurag (CEO) for plant visits, tooling reviews, and contract manufacturing."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8">

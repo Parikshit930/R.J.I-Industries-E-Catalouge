@@ -33,7 +33,7 @@ Designed with a **Precision Industrial Luxury** aesthetic inspired by precision 
 - **Enterprise**: R.J.I. ENGG. WORKS
 - **Established**: 2006 (20+ Years Experience)
 - **Proprietor**: Anil Kumar (`+91 98189 70039`)
-- **Management**: Anurag (`+91 98211 91970`), Prashant (`+91 85120 22050`)
+- **Management**: Anurag (`+91 98211 91970`)
 - **Official Address**: C-3/2 Phase-2, Mayapuri Industrial Area, New Delhi – 110064, India
 - **GSTIN**: `07AIJPA1465A1ZW`
 - **MSME Udyam Reg.**: `UDYAM-DL-10-0029055`

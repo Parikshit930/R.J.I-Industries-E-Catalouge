@@ -118,12 +118,6 @@ export default function Footer() {
                     <span>9821191970</span>
                   </a>
                 </div>
-                <div className="flex justify-between items-center mt-1 pt-1 border-t border-border-subtle/50">
-                  <span className="text-text-primary font-medium">Prashant (CEO)</span>
-                  <a href="tel:8512022050" className="text-text-secondary hover:text-brand-red text-[11px]">
-                    8512022050
-                  </a>
-                </div>
               </div>
 
               <div>

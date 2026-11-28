@@ -45,7 +45,7 @@ export default function AboutSection() {
                 <Users className="w-3.5 h-3.5" />
                 <span>EXECUTIVE LEADERSHIP TEAM</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
                 {companyInfo.leadership.map((leader, lIdx) => (
                   <div key={lIdx} className="p-2.5 bg-surface-subtle border border-border-subtle">
                     <span className="text-text-dim text-[10px] block uppercase">{leader.role}</span>

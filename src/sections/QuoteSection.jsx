@@ -116,18 +116,6 @@ Thank you.`;
                   <span className="text-brand-red group-hover:translate-x-1 transition-transform">&rarr;</span>
                 </a>
 
-                {/* Direct Call to Prashant (CEO) */}
-                <a
-                  href="tel:8512022050"
-                  className="p-3 bg-surface-subtle border border-border-subtle hover:border-brand-red flex items-center justify-between text-text-primary transition-colors group"
-                >
-                  <div className="flex items-center gap-3">
-                    <Phone className="w-4 h-4 text-brand-red" />
-                    <span>Call Prashant (CEO): +91 85120 22050</span>
-                  </div>
-                  <span className="text-brand-red group-hover:translate-x-1 transition-transform">&rarr;</span>
-                </a>
-
                 {/* Direct Email */}
                 <a
                   href={`mailto:${companyInfo.email}?subject=Tooling%20Enquiry%20-%20RJI%20ENGG%20WORKS`}
